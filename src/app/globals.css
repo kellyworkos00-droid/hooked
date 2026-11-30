@@ -316,3 +316,93 @@ footer a { font-weight: 800; color: var(--ink); text-decoration: none; }
 .faq summary::after { content: '+'; font: 600 24px/1 var(--display); color: var(--red); transition: transform .2s; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { color: var(--muted); padding-bottom: 18px; margin-top: -4px; }
+
+/* ============================================================ round three: design */
+
+/* Crochet edges: a row of scallops along the top and bottom of every band. */
+.paper-band { border-block: 0; }
+.paper-band::before, .paper-band::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 14px; pointer-events: none;
+  background: radial-gradient(circle at 14px 14px, var(--card) 10.5px, transparent 11px) 0 0 / 28px 14px repeat-x;
+}
+.paper-band::before { top: -13px; }
+.paper-band::after { bottom: -13px; transform: scaleY(-1); }
+.paper-band { box-shadow: inset 0 1px 0 transparent; }
+
+/* hero: a soft blob behind the 3D, stickers around it, a hand-drawn line under the words */
+.stage-wrap { position: relative; }
+.stage-wrap .blob {
+  position: absolute; inset: 6% 2% 4% 6%; border-radius: 46% 54% 52% 48% / 50% 44% 56% 50%;
+  background:
+    radial-gradient(60% 60% at 35% 35%, rgba(255, 255, 255, .9), transparent 70%),
+    radial-gradient(70% 70% at 70% 70%, #fbe0e4, transparent 72%),
+    #f4ebde;
+  animation: blob 14s ease-in-out infinite alternate;
+}
+@keyframes blob {
+  0% { border-radius: 46% 54% 52% 48% / 50% 44% 56% 50%; transform: rotate(0deg); }
+  100% { border-radius: 54% 46% 44% 56% / 44% 56% 46% 54%; transform: rotate(6deg); }
+}
+.sticker {
+  position: absolute; z-index: 3; padding: 9px 15px; border-radius: 999px; background: #fff;
+  font-weight: 800; font-size: 14px; white-space: nowrap; color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line), 0 14px 28px -16px rgba(28, 26, 25, .55);
+  outline: 2px dashed rgba(210, 43, 63, .35); outline-offset: -6px;
+  animation: float 6s ease-in-out infinite;
+}
+.sticker b { color: var(--red); }
+.sticker-a { left: 2%; top: 14%; transform: rotate(-6deg); }
+.sticker-b { right: 4%; top: 6%; transform: rotate(5deg); animation-delay: -2s; }
+.sticker-c { right: 8%; bottom: 12%; transform: rotate(-4deg); animation-delay: -4s; background: var(--red); color: #fff; outline-color: rgba(255, 255, 255, .5); }
+@keyframes float { 50% { translate: 0 -8px; } }
+@media (max-width: 860px) {
+  .stage-wrap { order: -1; margin: 0 -16px; }
+  .stage { margin: 0; }
+  .sticker { font-size: 12.5px; padding: 7px 12px; }
+  .sticker-a { left: 4%; top: 8%; }
+  .sticker-b { right: 4%; top: 4%; }
+  .sticker-c { right: 6%; bottom: 8%; }
+}
+.hero h1 .loop {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M2 8c10-8 18 6 28 0s18-8 28 0 18 6 28 0 18-8 28 0' fill='none' stroke='%23d22b3f' stroke-width='3' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E") left bottom / 120px 12px repeat-x;
+  padding-bottom: 10px;
+}
+
+/* the moving ribbon */
+.ribbon { overflow: hidden; background: var(--ink); color: #fff; padding: 14px 0; transform: rotate(-1.2deg); margin: 6px -10px 10px; position: relative; z-index: 2; }
+.ribbon-track { display: flex; width: max-content; animation: ribbon 36s linear infinite; }
+.ribbon span { font: 600 20px/1 var(--display); white-space: nowrap; padding-right: 0.4em; }
+.ribbon i { font-style: normal; color: #f2b8c2; margin: 0 .35em; }
+@keyframes ribbon { to { transform: translateX(-50%); } }
+
+/* colour swatches that look like little balls of yarn */
+.swatch {
+  background-image:
+    repeating-linear-gradient(32deg, rgba(255, 255, 255, .22) 0 1.5px, transparent 1.5px 4.5px),
+    repeating-linear-gradient(-48deg, rgba(0, 0, 0, .10) 0 1.5px, transparent 1.5px 5px),
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .55), transparent 45%),
+    radial-gradient(circle at 60% 70%, rgba(0, 0, 0, .18), transparent 60%) !important;
+}
+
+/* product cards: tinted in their own colour, stitched outline on hover */
+.product .pic {
+  background:
+    radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--tint, #ffffff) 16%, #fffdf9) 0%, color-mix(in srgb, var(--tint, #efe8dc) 26%, #efe8dc) 100%);
+}
+.product { position: relative; }
+.product::after {
+  content: ''; position: absolute; inset: 7px; border-radius: 18px; pointer-events: none;
+  outline: 2px dashed transparent; transition: outline-color .2s;
+}
+.product:hover::after { outline-color: rgba(210, 43, 63, .35); }
+
+/* buttons: a stitched line inside, like a sewn label */
+.btn-red { outline: 2px dashed rgba(255, 255, 255, .45); outline-offset: -6px; }
+.btn-red:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* the designer's 3D view sits on a soft tinted stage */
+.maker-view { background: radial-gradient(90% 70% at 50% 35%, #fffdf9 0%, #f4ebde 70%, #ecdfce 100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-wrap .blob, .sticker, .ribbon-track { animation: none; }
+}

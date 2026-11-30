@@ -19,20 +19,25 @@ export function createStage(canvas: HTMLCanvasElement) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.12;
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   pmrem.dispose();
   scene.environment = environment;
-  scene.environmentIntensity = 0.45;
-  scene.add(new THREE.HemisphereLight(0xfff6ea, 0xd8c8b2, 1.1));
-  const key = new THREE.DirectionalLight(0xffffff, 2.1);
-  key.position.set(3, 5, 4);
+  scene.environmentIntensity = 0.55;
+  // Studio light, warm: a soft sky, a key from above right, a fill from the
+  // left so the shadow side still shows its stitches, and a rose rim behind.
+  scene.add(new THREE.HemisphereLight(0xfff4e6, 0xd9c4ad, 1.0));
+  const key = new THREE.DirectionalLight(0xfff3e8, 2.3);
+  key.position.set(3.5, 5, 4.5);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffd9cf, 1.1);
-  rim.position.set(-4, 2, -3);
+  const fill = new THREE.DirectionalLight(0xe8f0ff, 0.7);
+  fill.position.set(-5, 1.5, 3);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffc9c0, 1.4);
+  rim.position.set(-3, 3, -5);
   scene.add(rim);
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);

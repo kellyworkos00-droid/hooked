@@ -129,9 +129,26 @@ export default function Home() {
                 <span className="heart" aria-hidden="true">♥</span> Handmade in Kenya · Kids, teens and grown-ups
               </p>
             </div>
-            <HeroScene />
+            <div className="stage-wrap">
+              <div className="blob" aria-hidden="true" />
+              <HeroScene />
+              <span className="sticker sticker-a" aria-hidden="true">100% handmade <b>♥</b></span>
+              <span className="sticker sticker-b" aria-hidden="true">Made to order</span>
+              <span className="sticker sticker-c" aria-hidden="true">Any colour ✦</span>
+            </div>
           </div>
         </section>
+
+        {/* What Dylan makes, on a ribbon that keeps moving. */}
+        <div className="ribbon" aria-hidden="true">
+          <div className="ribbon-track">
+            {[0, 1].map((copy) => (
+              <span key={copy}>
+                Pom-pom beanies <i>✦</i> Bear-ear hats <i>✦</i> Earflap hats <i>✦</i> Bucket hats <i>✦</i> Striped scarves <i>✦</i> Crochet classes <i>✦</i> Custom gifts <i>✦</i>{' '}
+              </span>
+            ))}
+          </div>
+        </div>
 
         {/* ---------------------------------------------------------- design a hat */}
         <section className="paper-band" id="make">
@@ -156,7 +173,7 @@ export default function Home() {
             <div className="grid">
               {PRODUCTS.map((p) => (
                 <article className="product reveal" key={p.title}>
-                  <div className="pic">
+                  <div className="pic" style={{ '--tint': p.main } as React.CSSProperties}>
                     {p.label ? <span className="label">{p.label}</span> : null}
                     <ProductPicture model={p.model} main={p.main} accent={p.accent} alt={p.alt} />
                   </div>

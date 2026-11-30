@@ -5,7 +5,7 @@ import * as THREE from 'three';
 
 import { ballWithHooks, beanie, disposeTree, miniYarn, pompom, softShadow, yarn } from '@/lib/three/models';
 import { createStage, frame, prefersReducedMotion, runWhileVisible, webglWorks } from '@/lib/three/stage';
-import { plyTex } from '@/lib/three/textures';
+import { plyMaps } from '@/lib/three/textures';
 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 /** A little overshoot, like something soft landing. */
@@ -58,7 +58,7 @@ export function HeroScene() {
     );
     const strandIndices = strandGeo.index!.count;
     const perSegment = 8 * 6;
-    all.add(new THREE.Mesh(strandGeo, yarn('#c8283b', plyTex(60, 1), 2)));
+    all.add(new THREE.Mesh(strandGeo, yarn('#c8283b', plyMaps(60, 1), 1.2)));
 
     const ballShadow = softShadow(1.45, 0.2);
     ballShadow.position.set(0.1, -2.05, 0);
