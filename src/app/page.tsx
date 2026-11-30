@@ -2,10 +2,11 @@ import Image from 'next/image';
 
 import { HatMaker } from '@/components/HatMaker';
 import { HeroScene } from '@/components/HeroScene';
+import { DesignThis } from '@/components/DesignThis';
 import { ChatIcon, HookIcon } from '@/components/icons';
 import { ProductPicture } from '@/components/ProductPicture';
 import { SiteEffects } from '@/components/SiteEffects';
-import { INSTAGRAM, INSTAGRAM_URL, wa } from '@/lib/site';
+import { FAQ, INSTAGRAM, INSTAGRAM_URL, SIZE_GUIDE, WHATSAPP, wa, type HatStyle } from '@/lib/site';
 import type { ModelKey } from '@/lib/three/models';
 
 const PRODUCTS: { model: ModelKey; main: string; accent: string; alt: string; title: string; text: string; ask: string; label?: string }[] = [
@@ -67,6 +68,22 @@ export default function Home() {
   return (
     <>
       <SiteEffects />
+      <script
+        type="application/ld+json"
+        // Business details for Google: name, what it sells, how to reach it.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Store',
+            name: 'Hooked by Dylan Designs',
+            description: 'Handmade crochet hats for babies and kids, made to order, and beginner crochet classes.',
+            telephone: `+${WHATSAPP}`,
+            sameAs: [INSTAGRAM_URL],
+            areaServed: 'KE',
+            slogan: 'Handmade with love',
+          }),
+        }}
+      />
 
       <header className="top" id="top">
         <div className="wrap">
@@ -80,6 +97,7 @@ export default function Home() {
             <a className="hide-sm" href="#make">Design a hat</a>
             <a className="hide-sm" href="#hats">Hats</a>
             <a className="hide-sm" href="#classes">Classes</a>
+            <a className="hide-sm" href="#faq">Questions</a>
             <WaLink className="btn btn-red btn-small" text="Hi Dylan! I saw your website and I'd like to order a crochet hat.">
               Order
             </WaLink>
@@ -145,9 +163,14 @@ export default function Home() {
                   <div className="body">
                     <h3>{p.title}</h3>
                     <p>{p.text}</p>
-                    <WaLink className="ask" text={p.ask}>
-                      {p.model === 'ball' ? 'Ask about a custom piece →' : 'Ask about this →'}
-                    </WaLink>
+                    <div className="card-actions">
+                      {['beanie', 'bear', 'earflap', 'bucket'].includes(p.model) ? (
+                        <DesignThis style={p.model as HatStyle['key']} main={p.main} accent={p.accent} />
+                      ) : null}
+                      <WaLink className="ask" text={p.ask}>
+                        {p.model === 'ball' ? 'Ask about a custom piece →' : 'Ask about this →'}
+                      </WaLink>
+                    </div>
                   </div>
                 </article>
               ))}
@@ -212,8 +235,47 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ---------------------------------------------------------- size guide */}
+        <section className="paper-band" id="sizes">
+          <div className="wrap sizes">
+            <div className="section-head reveal">
+              <span className="eyebrow">Size guide</span>
+              <h2>Which size fits?</h2>
+              <p>Choose by age, or measure for a perfect fit. These are typical head sizes, and every head is different.</p>
+            </div>
+            <div className="sizes-grid">
+              <table className="size-table reveal">
+                <thead>
+                  <tr><th scope="col">Size</th><th scope="col">Age</th><th scope="col">Head</th></tr>
+                </thead>
+                <tbody>
+                  {SIZE_GUIDE.map((r) => (
+                    <tr key={r.size}><th scope="row">{r.size}</th><td>{r.age}</td><td>{r.head}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+              <div className="measure-how reveal">
+                <div className="tape" aria-hidden="true">
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="64" r="38" fill="#fbe6e8" />
+                    <ellipse cx="60" cy="60" rx="46" ry="12" fill="none" stroke="#d22b3f" strokeWidth="5" strokeDasharray="7 5" />
+                    <circle cx="60" cy="64" r="38" fill="none" stroke="#1c1a19" strokeWidth="3" />
+                  </svg>
+                </div>
+                <h3>How to measure</h3>
+                <ol>
+                  <li>Wrap a tape measure, or a piece of string, around the head.</li>
+                  <li>Go just above the ears and eyebrows, where a hat sits.</li>
+                  <li>Read the number in cm (measure the string with a ruler).</li>
+                  <li>Add it in the designer, so Dylan gets it right.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* ---------------------------------------------------------- care */}
-        <section className="paper-band" id="care">
+        <section id="care">
           <div className="wrap">
             <div className="section-head reveal">
               <span className="eyebrow">Caring for crochet</span>
@@ -223,6 +285,24 @@ export default function Home() {
               <div className="reveal"><strong>Wash by hand</strong><span>Cool water and a little gentle soap. No washing machine.</span></div>
               <div className="reveal"><strong>Squeeze, don&apos;t wring</strong><span>Press the water out with a towel so the stitches keep their shape.</span></div>
               <div className="reveal"><strong>Dry flat</strong><span>Lay it flat in the shade. Hanging stretches it, and strong sun fades the colour.</span></div>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------------------------------------------------------- questions */}
+        <section className="paper-band" id="faq">
+          <div className="wrap">
+            <div className="section-head reveal">
+              <span className="eyebrow">Questions</span>
+              <h2>Good to know.</h2>
+            </div>
+            <div className="faq reveal">
+              {FAQ.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>

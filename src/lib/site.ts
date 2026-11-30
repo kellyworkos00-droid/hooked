@@ -40,3 +40,64 @@ export const SIZES: HatSize[] = [
   { key: 'kids', name: 'Kids', note: '4–8 years', scale: 1 },
   { key: 'big', name: 'Big kids', note: '9–12 years', scale: 1.06 },
 ];
+
+/* ------------------------------------------------------------ designs in a link */
+
+export const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+/** "bear.teddy-brown.blush-pink.kids": a design that fits in a link. */
+export function encodeDesign(d: { style: HatStyle; main: Colour; accent: Colour; size: HatSize }) {
+  return [d.style.key, slug(d.main.name), slug(d.accent.name), d.size.key].join('.');
+}
+
+export function decodeDesign(text: string | null | undefined) {
+  if (!text) return null;
+  const [s, m, a, z] = text.split('.');
+  const style = STYLES.find((x) => x.key === s);
+  const main = COLOURS.find((x) => slug(x.name) === m);
+  const accent = COLOURS.find((x) => slug(x.name) === a);
+  const size = SIZES.find((x) => x.key === z);
+  return style && main && accent ? { style, main, accent, size: size ?? null } : null;
+}
+
+/** The colour with this hex, for presets from the product cards. */
+export const colourByHex = (hex: string) => COLOURS.find((c) => c.hex === hex) ?? COLOURS[0];
+
+/* ------------------------------------------------------------ size guide */
+
+/** Typical head sizes from common crochet hat charts. Measuring is always better. */
+export const SIZE_GUIDE: { size: string; age: string; head: string }[] = [
+  { size: 'Baby', age: '0–12 months', head: '35–46 cm' },
+  { size: 'Toddler', age: '1–3 years', head: '46–51 cm' },
+  { size: 'Kids', age: '4–8 years', head: '51–53 cm' },
+  { size: 'Big kids', age: '9–12 years', head: '53–56 cm' },
+];
+
+/* ------------------------------------------------------------ questions */
+
+export const FAQ: { q: string; a: string }[] = [
+  {
+    q: 'How much does a hat cost?',
+    a: 'It depends on the style and the size. Send your design on WhatsApp and Dylan replies with the price.',
+  },
+  {
+    q: 'How long does an order take?',
+    a: 'Each piece is made by hand, so it depends on the piece and how many orders are waiting. Dylan tells you when yours will be ready.',
+  },
+  {
+    q: 'Can I choose other colours?',
+    a: 'Yes. The colours in the designer are a starting point. Ask for the colour you want and Dylan will tell you if the yarn is available.',
+  },
+  {
+    q: 'What if I don’t know the size?',
+    a: 'Choose by age, or better, measure the head (see the size guide) and add the number to your order so Dylan can get the size right.',
+  },
+  {
+    q: 'Can I order a hat as a gift?',
+    a: 'Yes. Baby hats make lovely baby-shower and newborn gifts. Tell Dylan it is a gift when you message.',
+  },
+  {
+    q: 'Do you take bigger orders?',
+    a: 'Matching hats for siblings, a class or a party? Send the number you need on WhatsApp and ask.',
+  },
+];

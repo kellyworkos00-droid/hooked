@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
-import { buildModel, disposeTree, type ModelKey } from '@/lib/three/models';
+import { buildModel, disposeTree, softShadow, type ModelKey } from '@/lib/three/models';
 import { createStage, frame, prefersReducedMotion, runWhileVisible, webglWorks } from '@/lib/three/stage';
 
 type Api = { rebuild: (style: ModelKey, main: string, accent: string) => void; setScale: (scale: number) => void };
@@ -74,7 +74,10 @@ export function MakerView({ style, main, accent, scale, label }: { style: ModelK
         }
         controls.update(dt);
       },
-      render: () => renderer.render(scene, camera),
+      render() {
+        renderer.render(scene, camera);
+        holder.classList.add('live');
+      },
     };
     controls.addEventListener('change', () => (view.dirty = true));
 
@@ -90,6 +93,11 @@ export function MakerView({ style, main, accent, scale, label }: { style: ModelK
           disposeTree(model);
         }
         model = buildModel(styleKey, mainHex, accentHex);
+        // A soft shadow under it, as part of the model so it grows and shrinks with the size.
+        const box = new THREE.Box3().setFromObject(model);
+        const shadow = softShadow(Math.max(box.max.x - box.min.x, box.max.z - box.min.z) * 0.55, 0.26);
+        shadow.position.set((box.min.x + box.max.x) / 2 - model.position.x, box.min.y - model.position.y - 0.02, (box.min.z + box.max.z) / 2 - model.position.z);
+        model.add(shadow);
         model.scale.setScalar(size);
         scene.add(model);
         refit();

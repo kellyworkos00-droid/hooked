@@ -19,7 +19,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Hooked by Dylan Designs',
     description: 'Handmade crochet hats for little heads. Made with love, one stitch at a time.',
-    images: ['/logo.png'],
   },
 };
 

@@ -280,3 +280,35 @@ export function disposeTree(object: THREE.Object3D) {
     }
   });
 }
+
+/* ------------------------------------------------------------ grounding and decoration */
+
+let shadowBase: THREE.CanvasTexture | null = null;
+
+/** A soft round shadow on the floor: cheap, and it makes things look like they sit somewhere. */
+export function softShadow(radius = 1, opacity = 0.22) {
+  shadowBase ??= (() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const g = c.getContext('2d')!;
+    const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grad.addColorStop(0, 'rgba(70,45,35,1)');
+    grad.addColorStop(0.45, 'rgba(70,45,35,0.45)');
+    grad.addColorStop(1, 'rgba(70,45,35,0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  })();
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(radius * 2, radius * 2),
+    new THREE.MeshBasicMaterial({ map: shadowBase.clone(), transparent: true, opacity, depthWrite: false, toneMapped: false })
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.renderOrder = -1;
+  return mesh;
+}
+
+/** A small plain ball of yarn for the background (one sphere, not fifty strands). */
+export function miniYarn(color: string, r = 0.22) {
+  return new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), yarn(color, plyTex(6, 3), 2.4));
+}
